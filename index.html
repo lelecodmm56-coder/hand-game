@@ -2,12 +2,401 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hand Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hand Game — لعبة الهاند</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d2436 0%, #0d1017 70%);
+      color: #f3f6fc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: rgba(24, 29, 43, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .title {
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .player-count-bar {
+      display: flex;
+      gap: 6px;
+      background: #10141e;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .count-btn {
+      border: none;
+      background: transparent;
+      color: #9aa5be;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.15s;
+    }
+    .count-btn.active {
+      background: #4f46e5;
+      color: #fff;
+    }
+    .players-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .player-box {
+      background: #121622;
+      border: 1.5px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .player-box.turn {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+      transform: translateY(-1px);
+    }
+    .player-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .player-score {
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .game-stage {
+      margin-top: 12px;
+      background: linear-gradient(160deg, #1b2234, #121724);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .turn-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hand-display {
+      font-size: 64px;
+      line-height: 1.1;
+      margin: 6px 0;
+      transition: transform 0.12s ease;
+    }
+    .hand-display.pop {
+      transform: scale(1.18);
+    }
+    .prompt-text {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 8px 0 14px;
+      color: #e2e8f0;
+    }
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      cursor: pointer;
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .chat-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .speaker-pill {
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.15);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .quick-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .word-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #121724;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .word-chip:hover, .word-chip:active {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #fff;
+    }
+    .chat-box {
+      height: 155px;
+      overflow-y: auto;
+      background: #0f131d;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .msg {
+      background: #192032;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .msg-sender {
+      font-weight: 800;
+      color: #60a5fa;
+      margin-left: 6px;
+    }
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      background: #101521;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .chat-input:focus {
+      border-color: #4f46e5;
+    }
+    .send-btn {
+      border: none;
+      background: #22c55e;
+      color: #07130c;
+      font-weight: 800;
+      padding: 0 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 40px;">
-  <h1>لعبة الهاند شغالة</h1>
-  <button onclick="document.getElementById('c').innerText = Number(document.getElementById('c').innerText) + 1">اضغط هنا</button>
-  <p>العداد: <span id="c">0</span></p>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="header">
+        <div class="title">✋ لعبة الهاند</div>
+        <div class="player-count-bar" id="countBar">
+          <button class="count-btn" data-count="2">2</button>
+          <button class="count-btn" data-count="3">3</button>
+          <button class="count-btn active" data-count="4">4</button>
+        </div>
+      </div>
+
+      <div class="players-row" id="playersRow"></div>
+
+      <div class="game-stage">
+        <div class="turn-badge" id="turnBadge">دور اللاعب 1</div>
+        <div class="hand-display" id="handDisplay">🖐️</div>
+        <div class="prompt-text" id="promptText">اضغطي "العب الدور" لتسجيل نقطة وتمرير الدور</div>
+        <button class="action-btn" id="playTurnBtn">العب الدور</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chat-title">
+        <span>💬 شات اللعبة</span>
+        <span class="speaker-pill" id="speakerPill">يتحدث: اللاعب 1</span>
+      </div>
+
+      <div class="quick-words" id="quickWords"></div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <form class="chat-form" id="chatForm">
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="اكتبي رسالة أو اختاري كلمة جاهزة..."
+          autocomplete="off"
+        />
+        <button type="submit" class="send-btn">إرسال</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const QUICK_WORDS = [
+      "هاي",
+      "بخير",
+      "والله يعين",
+      "يلا نبدأ",
+      "كفو",
+      "Hi",
+      "I'm good",
+      "Let's go",
+      "Nice",
+      "GG"
+    ];
+
+    const HAND_ICONS = ["✋", "🖐️", "✌️", "👌", "✊"];
+
+    let playerCount = 4;
+    let currentTurn = 0;
+    let scores = [0, 0, 0, 0];
+
+    const playersRow = document.getElementById("playersRow");
+    const turnBadge = document.getElementById("turnBadge");
+    const handDisplay = document.getElementById("handDisplay");
+    const promptText = document.getElementById("promptText");
+    const playTurnBtn = document.getElementById("playTurnBtn");
+    const speakerPill = document.getElementById("speakerPill");
+    const quickWordsEl = document.getElementById("quickWords");
+    const chatBox = document.getElementById("chatBox");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    function renderPlayers() {
+      playersRow.innerHTML = "";
+      for (let i = 0; i < playerCount; i++) {
+        const box = document.createElement("div");
+        box.className = "player-box" + (i === currentTurn ? " turn" : "");
+        box.innerHTML = `
+          <span class="player-name">اللاعب ${i + 1}</span>
+          <span class="player-score">نقاط: ${scores[i]}</span>
+        `;
+        playersRow.appendChild(box);
+      }
+      const activeName = `اللاعب ${currentTurn + 1}`;
+      turnBadge.textContent = `دور ${activeName}`;
+      speakerPill.textContent = `يتحدث: ${activeName}`;
+    }
+
+    function addMessage(sender, text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const item = document.createElement("div");
+      item.className = "msg";
+      item.innerHTML = `<span class="msg-sender">${sender}:</span><span>${escapeHtml(clean)}</span>`;
+      chatBox.appendChild(item);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setPlayerCount(count) {
+      playerCount = count;
+      scores = Array.from({ length: count }, () => 0);
+      currentTurn = 0;
+      document.querySelectorAll(".count-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.count) === count);
+      });
+      renderPlayers();
+      promptText.textContent = `تم ضبط اللعبة على ${count} لاعبين — يبدأ اللاعب 1`;
+      addMessage("النظام", `تم بدء جلسة جديدة لـ ${count} لاعبين.`);
+    }
+
+    document.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setPlayerCount(Number(btn.dataset.count)));
+    });
+
+    playTurnBtn.addEventListener("click", () => {
+      const gained = Math.floor(Math.random() * 3) + 1;
+      scores[currentTurn] += gained;
+      handDisplay.textContent = HAND_ICONS[Math.floor(Math.random() * HAND_ICONS.length)];
+      handDisplay.classList.add("pop");
+      setTimeout(() => handDisplay.classList.remove("pop"), 140);
+
+      promptText.textContent = `اللاعب ${currentTurn + 1} سجل +${gained} نقاط!`;
+      currentTurn = (currentTurn + 1) % playerCount;
+      renderPlayers();
+    });
+
+    QUICK_WORDS.forEach((word) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "word-chip";
+      chip.textContent = word;
+      chip.addEventListener("click", () => {
+        addMessage(`اللاعب ${currentTurn + 1}`, word);
+      });
+      quickWordsEl.appendChild(chip);
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!chatInput.value.trim()) return;
+      addMessage(`اللاعب ${currentTurn + 1}`, chatInput.value);
+      chatInput.value = "";
+    });
+
+    renderPlayers();
+    addMessage("النظام", "أهلاً بكم في لعبة الهاند! اختاروا كلمة جاهزة أو اكتبوا رسالة.");
+  </script>
 </body>
 </html>
