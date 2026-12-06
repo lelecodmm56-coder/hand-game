@@ -3,400 +3,678 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hand Game — لعبة الهاند</title>
+  <title>AURA HAND GAME</title>
   <style>
+    :root {
+      --bg-main: #050507;
+      --bg-card: #0c0d11;
+      --bg-elevated: #13151b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(212, 175, 55, 0.55);
+      --text-main: #f4f4f6;
+      --text-muted: #8b8f9c;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --danger: #ef4444;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d2436 0%, #0d1017 70%);
-      color: #f3f6fc;
+      background: radial-gradient(circle at top, #11131a 0%, var(--bg-main) 65%);
+      color: var(--text-main);
       min-height: 100vh;
+      padding: 12px;
       display: flex;
       justify-content: center;
-      padding: 14px;
     }
+
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    .card {
-      background: rgba(24, 29, 43, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
     }
-    .title {
-      font-size: 19px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .player-count-bar {
-      display: flex;
-      gap: 6px;
-      background: #10141e;
-      padding: 4px;
-      border-radius: 12px;
-    }
-    .count-btn {
-      border: none;
-      background: transparent;
-      color: #9aa5be;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: 0.15s;
-    }
-    .count-btn.active {
-      background: #4f46e5;
-      color: #fff;
-    }
-    .players-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .player-box {
-      background: #121622;
-      border: 1.5px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 10px 12px;
+
+    .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: 0.2s;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
     }
-    .player-box.turn {
-      border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.12);
-      transform: translateY(-1px);
-    }
-    .player-name {
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .player-score {
-      font-size: 13px;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .game-stage {
-      margin-top: 12px;
-      background: linear-gradient(160deg, #1b2234, #121724);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px 14px;
-      text-align: center;
-    }
-    .turn-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .hand-display {
-      font-size: 64px;
-      line-height: 1.1;
-      margin: 6px 0;
-      transition: transform 0.12s ease;
-    }
-    .hand-display.pop {
-      transform: scale(1.18);
-    }
-    .prompt-text {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 8px 0 14px;
-      color: #e2e8f0;
-    }
-    .action-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
+
+    .brand-title {
       font-size: 16px;
       font-weight: 800;
-      color: #fff;
-      background: linear-gradient(90deg, #4f46e5, #06b6d4);
-      cursor: pointer;
+      letter-spacing: 1.8px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .action-btn:active {
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input, select, button {
+      font-family: inherit;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+      transition: 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--border-active);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:active {
       transform: scale(0.98);
     }
-    .chat-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 8px;
+
+    button.gold {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    button.outline-gold {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-active);
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .p-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12.5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .speaker-pill {
-      font-size: 12px;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.15);
-      padding: 3px 10px;
-      border-radius: 999px;
+
+    .p-card.active {
+      border-color: var(--border-active);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), var(--bg-elevated));
     }
+
+    .p-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .status-bar {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+    }
+
+    .piles {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 12px 0;
+    }
+
+    .playing-card {
+      width: 60px;
+      height: 86px;
+      border-radius: 11px;
+      background: #f8fafc;
+      color: #09090b;
+      border: 1.5px solid #d4d4d8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .playing-card.red {
+      color: #b91c1c;
+    }
+
+    .playing-card.back {
+      background: linear-gradient(145deg, #181a20, #090a0d);
+      color: var(--accent);
+      border: 1.5px solid var(--border-active);
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .playing-card.selected {
+      transform: translateY(-9px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .hand-area {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 12px 4px 6px;
+      min-height: 104px;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
     .quick-words {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
-    .word-chip {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #121724;
-      color: #e2e8f0;
-      padding: 6px 10px;
+
+    .chip {
+      font-size: 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
     }
-    .word-chip:hover, .word-chip:active {
-      background: #4f46e5;
-      border-color: #6366f1;
-      color: #fff;
+
+    .chip:hover, .chip:active {
+      border-color: var(--border-active);
+      color: var(--accent);
     }
-    .chat-box {
-      height: 155px;
+
+    .chat-log {
+      height: 125px;
       overflow-y: auto;
-      background: #0f131d;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 10px;
+      background: #07080a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 9px;
+      font-size: 13px;
     }
-    .msg {
-      background: #192032;
-      padding: 7px 11px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      line-height: 1.4;
+
+    .msg-line {
+      line-height: 1.45;
       word-break: break-word;
     }
-    .msg-sender {
-      font-weight: 800;
-      color: #60a5fa;
+
+    .msg-name {
+      color: var(--accent);
+      font-weight: 700;
       margin-left: 6px;
     }
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
-    .chat-input {
-      flex: 1;
-      background: #101521;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-    .chat-input:focus {
-      border-color: #4f46e5;
-    }
-    .send-btn {
-      border: none;
-      background: #22c55e;
-      color: #07130c;
-      font-weight: 800;
-      padding: 0 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 14px;
+
+    .msg-sys {
+      color: var(--text-muted);
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="card">
-      <div class="header">
-        <div class="title">✋ لعبة الهاند</div>
-        <div class="player-count-bar" id="countBar">
-          <button class="count-btn" data-count="2">2</button>
-          <button class="count-btn" data-count="3">3</button>
-          <button class="count-btn active" data-count="4">4</button>
-        </div>
+    <div class="brand-bar">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <span>AURA HAND GAME</span>
       </div>
+      <span class="mode-pill" id="modeLabel">LOCAL</span>
+    </div>
 
-      <div class="players-row" id="playersRow"></div>
-
-      <div class="game-stage">
-        <div class="turn-badge" id="turnBadge">دور اللاعب 1</div>
-        <div class="hand-display" id="handDisplay">🖐️</div>
-        <div class="prompt-text" id="promptText">اضغطي "العب الدور" لتسجيل نقطة وتمرير الدور</div>
-        <button class="action-btn" id="playTurnBtn">العب الدور</button>
+    <div class="panel">
+      <div class="row">
+        <input id="dbUrlInput" style="flex:1; min-width:170px;" placeholder="رابط Firebase RTDB (للمزامنة بين الأجهزة)" />
+        <input id="playerNameInput" style="width:105px;" placeholder="الاسم" value="لاعب" />
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input id="roomCodeInput" style="width:95px; text-transform:uppercase;" placeholder="الكود" value="AURA1" />
+        <select id="maxPlayersSelect">
+          <option value="2">2 لاعبين</option>
+          <option value="3">3 لاعبين</option>
+          <option value="4" selected>4 لاعبين</option>
+        </select>
+        <button class="outline-gold" id="joinRoomBtn">دخول الغرفة</button>
+        <button class="gold" id="dealBtn">توزيع</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="chat-title">
-        <span>💬 شات اللعبة</span>
-        <span class="speaker-pill" id="speakerPill">يتحدث: اللاعب 1</span>
+    <div class="panel">
+      <div class="table-header">
+        <span>الغرفة: <strong id="roomLabel" style="color:var(--text-main)">AURA1</strong></span>
+        <span>المتبقية في المكدس: <strong id="deckCountLabel" style="color:var(--text-main)">0</strong></span>
       </div>
 
+      <div class="players-grid" id="playersGrid"></div>
+      <div class="status-bar" id="statusBar">اضغطي "توزيع" لبدء الجولة</div>
+
+      <div class="piles">
+        <div class="playing-card back" id="drawPile" title="سحب من المكدس">AURA</div>
+        <div class="playing-card" id="discardPile" title="سحب المكشوف">-</div>
+      </div>
+
+      <div class="row" style="justify-content:center; margin-bottom:6px;">
+        <button id="discardBtn">رمي</button>
+        <button id="meldBtn">تنزيل</button>
+        <button id="passTurnBtn">تمرير الدور</button>
+      </div>
+
+      <div class="hand-area" id="handArea"></div>
+    </div>
+
+    <div class="panel">
+      <div class="chat-header">
+        <span>CHAT</span>
+        <span id="chatCount"></span>
+      </div>
       <div class="quick-words" id="quickWords"></div>
-
-      <div class="chat-box" id="chatBox"></div>
-
-      <form class="chat-form" id="chatForm">
-        <input
-          type="text"
-          class="chat-input"
-          id="chatInput"
-          placeholder="اكتبي رسالة أو اختاري كلمة جاهزة..."
-          autocomplete="off"
-        />
-        <button type="submit" class="send-btn">إرسال</button>
+      <div class="chat-log" id="chatLog"></div>
+      <form class="row" id="chatForm">
+        <input id="chatInput" style="flex:1;" placeholder="اكتبي رسالة..." autocomplete="off" />
+        <button class="gold" type="submit">إرسال</button>
       </form>
     </div>
   </div>
 
   <script>
+    const SUITS = [
+      { s: "♠", red: false },
+      { s: "♥", red: true },
+      { s: "♦", red: true },
+      { s: "♣", red: false }
+    ];
+    const RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
     const QUICK_WORDS = [
       "هاي",
       "بخير",
       "والله يعين",
       "يلا نبدأ",
+      "لعبك حلو",
+      "دورك",
       "كفو",
       "Hi",
       "I'm good",
-      "Let's go",
-      "Nice",
+      "Your turn",
+      "Nice play",
       "GG"
     ];
 
-    const HAND_ICONS = ["✋", "🖐️", "✌️", "👌", "✊"];
-
-    let playerCount = 4;
-    let currentTurn = 0;
-    let scores = [0, 0, 0, 0];
-
-    const playersRow = document.getElementById("playersRow");
-    const turnBadge = document.getElementById("turnBadge");
-    const handDisplay = document.getElementById("handDisplay");
-    const promptText = document.getElementById("promptText");
-    const playTurnBtn = document.getElementById("playTurnBtn");
-    const speakerPill = document.getElementById("speakerPill");
+    const dbUrlInput = document.getElementById("dbUrlInput");
+    const playerNameInput = document.getElementById("playerNameInput");
+    const roomCodeInput = document.getElementById("roomCodeInput");
+    const maxPlayersSelect = document.getElementById("maxPlayersSelect");
+    const joinRoomBtn = document.getElementById("joinRoomBtn");
+    const dealBtn = document.getElementById("dealBtn");
+    const roomLabel = document.getElementById("roomLabel");
+    const deckCountLabel = document.getElementById("deckCountLabel");
+    const modeLabel = document.getElementById("modeLabel");
+    const playersGrid = document.getElementById("playersGrid");
+    const statusBar = document.getElementById("statusBar");
+    const drawPileEl = document.getElementById("drawPile");
+    const discardPileEl = document.getElementById("discardPile");
+    const discardBtn = document.getElementById("discardBtn");
+    const meldBtn = document.getElementById("meldBtn");
+    const passTurnBtn = document.getElementById("passTurnBtn");
+    const handArea = document.getElementById("handArea");
     const quickWordsEl = document.getElementById("quickWords");
-    const chatBox = document.getElementById("chatBox");
+    const chatLog = document.getElementById("chatLog");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
 
-    function renderPlayers() {
-      playersRow.innerHTML = "";
-      for (let i = 0; i < playerCount; i++) {
-        const box = document.createElement("div");
-        box.className = "player-box" + (i === currentTurn ? " turn" : "");
-        box.innerHTML = `
-          <span class="player-name">اللاعب ${i + 1}</span>
-          <span class="player-score">نقاط: ${scores[i]}</span>
-        `;
-        playersRow.appendChild(box);
+    const clientId = localStorage.getItem("aura_hand_cid") || ("p_" + Math.random().toString(36).slice(2, 8));
+    localStorage.setItem("aura_hand_cid", clientId);
+    dbUrlInput.value = localStorage.getItem("aura_hand_db") || "";
+
+    let state = {
+      room: "AURA1",
+      maxPlayers: 4,
+      players: [{ id: clientId, name: "لاعب 1", hand: [], melds: 0 }],
+      turnIdx: 0,
+      deck: [],
+      discard: [],
+      hasDrawn: false,
+      chat: [{ sender: "SYSTEM", text: "AURA HAND GAME جاهزة." }]
+    };
+
+    let selectedCardId = null;
+    let pollTimer = null;
+
+    function createDeck() {
+      const d = [];
+      for (const suit of SUITS) {
+        for (let r = 0; r < RANKS.length; r++) {
+          d.push({
+            id: `${RANKS[r]}${suit.s}_${Math.random().toString(36).slice(2, 6)}`,
+            rank: RANKS[r],
+            val: r + 1,
+            suit: suit.s,
+            red: suit.red
+          });
+        }
       }
-      const activeName = `اللاعب ${currentTurn + 1}`;
-      turnBadge.textContent = `دور ${activeName}`;
-      speakerPill.textContent = `يتحدث: ${activeName}`;
+      for (let i = d.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [d[i], d[j]] = [d[j], d[i]];
+      }
+      return d;
     }
 
-    function addMessage(sender, text) {
+    function getDbBase() {
+      const raw = dbUrlInput.value.trim().replace(/\/+$/, "");
+      localStorage.setItem("aura_hand_db", raw);
+      return raw;
+    }
+
+    async function syncPush() {
+      const base = getDbBase();
+      if (!base) {
+        modeLabel.textContent = "LOCAL";
+        renderAll();
+        return;
+      }
+      modeLabel.textContent = "LIVE";
+      await fetch(`${base}/rooms/${encodeURIComponent(state.room)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state)
+      });
+      renderAll();
+    }
+
+    async function syncPull() {
+      const base = getDbBase();
+      if (!base) return;
+      modeLabel.textContent = "LIVE";
+      try {
+        const res = await fetch(`${base}/rooms/${encodeURIComponent(state.room)}.json`);
+        const remote = await res.json();
+        if (remote && remote.players) {
+          state = remote;
+          renderAll();
+        }
+      } catch (_) {}
+    }
+
+    function startPolling() {
+      clearInterval(pollTimer);
+      if (getDbBase()) {
+        syncPull();
+        pollTimer = setInterval(syncPull, 1500);
+      }
+    }
+
+    function dealCards() {
+      const maxP = Number(maxPlayersSelect.value);
+      state.maxPlayers = maxP;
+      const deck = createDeck();
+      const activePlayers = state.players.slice(0, maxP);
+      if (!activePlayers.some(p => p.id === clientId)) {
+        activePlayers.push({ id: clientId, name: playerNameInput.value.trim() || "لاعب", hand: [], melds: 0 });
+      }
+      while (activePlayers.length < 2) {
+        activePlayers.push({ id: "seat_" + activePlayers.length, name: `لاعب ${activePlayers.length + 1}`, hand: [], melds: 0 });
+      }
+      activePlayers.forEach(p => {
+        if (p.id === clientId && playerNameInput.value.trim()) {
+          p.name = playerNameInput.value.trim();
+        }
+        p.hand = deck.splice(0, 7);
+        p.melds = 0;
+      });
+      state.players = activePlayers;
+      state.turnIdx = 0;
+      state.discard = deck.splice(0, 1);
+      state.deck = deck;
+      state.hasDrawn = false;
+      state.chat.push({ sender: "SYSTEM", text: `تم توزيع الأوراق (${activePlayers.length} لاعبين).` });
+      selectedCardId = null;
+      syncPush();
+    }
+
+    function renderAll() {
+      roomLabel.textContent = state.room;
+      deckCountLabel.textContent = state.deck.length;
+
+      playersGrid.innerHTML = "";
+      state.players.forEach((p, idx) => {
+        const div = document.createElement("div");
+        div.className = "p-card" + (idx === state.turnIdx ? " active" : "");
+        div.innerHTML = `<strong>${p.name}</strong><span class="p-meta">${p.hand.length} ورق | ${p.melds} نزول</span>`;
+        playersGrid.appendChild(div);
+      });
+
+      const currentPlayer = state.players[state.turnIdx] || state.players[0];
+      const myPlayer = state.players.find(p => p.id === clientId) || currentPlayer;
+      const isMyTurn = !getDbBase() || (currentPlayer && currentPlayer.id === clientId);
+
+      statusBar.textContent = currentPlayer
+        ? `الدور: ${currentPlayer.name} — ${state.hasDrawn ? "ارمِ ورقة أو نزّل" : "اسحب ورقة"}`
+        : "بانتظار اللاعبين";
+
+      const topDiscard = state.discard[state.discard.length - 1];
+      if (topDiscard) {
+        discardPileEl.className = "playing-card" + (topDiscard.red ? " red" : "");
+        discardPileEl.innerHTML = `<span>${topDiscard.rank}${topDiscard.suit}</span><span style="align-self:flex-end">${topDiscard.rank}</span>`;
+      } else {
+        discardPileEl.className = "playing-card";
+        discardPileEl.textContent = "-";
+      }
+
+      handArea.innerHTML = "";
+      (myPlayer ? myPlayer.hand : []).forEach(card => {
+        const el = document.createElement("div");
+        el.className = "playing-card" + (card.red ? " red" : "") + (card.id === selectedCardId ? " selected" : "");
+        el.innerHTML = `<span>${card.rank}${card.suit}</span><span style="align-self:flex-end">${card.rank}</span>`;
+        el.onclick = () => {
+          selectedCardId = selectedCardId === card.id ? null : card.id;
+          renderAll();
+        };
+        handArea.appendChild(el);
+      });
+
+      drawPileEl.style.pointerEvents = isMyTurn && !state.hasDrawn ? "auto" : "none";
+      discardPileEl.style.pointerEvents = isMyTurn && !state.hasDrawn && state.discard.length ? "auto" : "none";
+      discardBtn.disabled = !isMyTurn || !selectedCardId;
+      meldBtn.disabled = !isMyTurn || !selectedCardId;
+      passTurnBtn.disabled = !isMyTurn;
+
+      chatLog.innerHTML = "";
+      state.chat.slice(-45).forEach(m => {
+        const line = document.createElement("div");
+        line.className = "msg-line";
+        if (m.sender === "SYSTEM") {
+          line.innerHTML = `<span class="msg-sys">${m.text}</span>`;
+        } else {
+          line.innerHTML = `<span class="msg-name">${m.sender}:</span><span>${m.text}</span>`;
+        }
+        chatLog.appendChild(line);
+      });
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function drawFrom(source) {
+      if (!state.deck.length && source === "deck") return;
+      const p = state.players[state.turnIdx];
+      if (!p) return;
+      const card = source === "discard" && state.discard.length ? state.discard.pop() : state.deck.pop();
+      if (card) {
+        p.hand.push(card);
+        state.hasDrawn = true;
+        syncPush();
+      }
+    }
+
+    drawPileEl.onclick = () => drawFrom("deck");
+    discardPileEl.onclick = () => drawFrom("discard");
+
+    discardBtn.onclick = () => {
+      const p = state.players[state.turnIdx];
+      if (!p || !selectedCardId) return;
+      const idx = p.hand.findIndex(c => c.id === selectedCardId);
+      if (idx === -1) return;
+      const [thrown] = p.hand.splice(idx, 1);
+      state.discard.push(thrown);
+      selectedCardId = null;
+      if (p.hand.length === 0) {
+        state.chat.push({ sender: "SYSTEM", text: `انتهت الجولة — الفائز: ${p.name}` });
+      }
+      state.turnIdx = (state.turnIdx + 1) % state.players.length;
+      state.hasDrawn = false;
+      syncPush();
+    };
+
+    meldBtn.onclick = () => {
+      const p = state.players[state.turnIdx];
+      if (!p || !selectedCardId) return;
+      const idx = p.hand.findIndex(c => c.id === selectedCardId);
+      if (idx === -1) return;
+      p.hand.splice(idx, 1);
+      p.melds += 1;
+      selectedCardId = null;
+      if (p.hand.length === 0) {
+        state.chat.push({ sender: "SYSTEM", text: `انتهت الجولة — الفائز: ${p.name}` });
+      }
+      syncPush();
+    };
+
+    passTurnBtn.onclick = () => {
+      state.turnIdx = (state.turnIdx + 1) % state.players.length;
+      state.hasDrawn = false;
+      selectedCardId = null;
+      syncPush();
+    };
+
+    joinRoomBtn.onclick = () => {
+      state.room = (roomCodeInput.value.trim() || "AURA1").toUpperCase();
+      state.maxPlayers = Number(maxPlayersSelect.value);
+      const name = playerNameInput.value.trim() || "لاعب";
+      const existing = state.players.find(p => p.id === clientId);
+      if (existing) {
+        existing.name = name;
+      } else if (state.players.length < state.maxPlayers) {
+        state.players.push({ id: clientId, name, hand: [], melds: 0 });
+      }
+      startPolling();
+      syncPush();
+    };
+
+    dealBtn.onclick = dealCards;
+
+    function sendChat(text) {
       const clean = text.trim();
       if (!clean) return;
-      const item = document.createElement("div");
-      item.className = "msg";
-      item.innerHTML = `<span class="msg-sender">${sender}:</span><span>${escapeHtml(clean)}</span>`;
-      chatBox.appendChild(item);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      const sender = playerNameInput.value.trim() || "لاعب";
+      state.chat.push({ sender, text: clean });
+      syncPush();
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function setPlayerCount(count) {
-      playerCount = count;
-      scores = Array.from({ length: count }, () => 0);
-      currentTurn = 0;
-      document.querySelectorAll(".count-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.count) === count);
-      });
-      renderPlayers();
-      promptText.textContent = `تم ضبط اللعبة على ${count} لاعبين — يبدأ اللاعب 1`;
-      addMessage("النظام", `تم بدء جلسة جديدة لـ ${count} لاعبين.`);
-    }
-
-    document.querySelectorAll(".count-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setPlayerCount(Number(btn.dataset.count)));
+    QUICK_WORDS.forEach(w => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = w;
+      b.onclick = () => sendChat(w);
+      quickWordsEl.appendChild(b);
     });
 
-    playTurnBtn.addEventListener("click", () => {
-      const gained = Math.floor(Math.random() * 3) + 1;
-      scores[currentTurn] += gained;
-      handDisplay.textContent = HAND_ICONS[Math.floor(Math.random() * HAND_ICONS.length)];
-      handDisplay.classList.add("pop");
-      setTimeout(() => handDisplay.classList.remove("pop"), 140);
-
-      promptText.textContent = `اللاعب ${currentTurn + 1} سجل +${gained} نقاط!`;
-      currentTurn = (currentTurn + 1) % playerCount;
-      renderPlayers();
-    });
-
-    QUICK_WORDS.forEach((word) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "word-chip";
-      chip.textContent = word;
-      chip.addEventListener("click", () => {
-        addMessage(`اللاعب ${currentTurn + 1}`, word);
-      });
-      quickWordsEl.appendChild(chip);
-    });
-
-    chatForm.addEventListener("submit", (e) => {
+    chatForm.onsubmit = (e) => {
       e.preventDefault();
       if (!chatInput.value.trim()) return;
-      addMessage(`اللاعب ${currentTurn + 1}`, chatInput.value);
+      sendChat(chatInput.value);
       chatInput.value = "";
-    });
+    };
 
-    renderPlayers();
-    addMessage("النظام", "أهلاً بكم في لعبة الهاند! اختاروا كلمة جاهزة أو اكتبوا رسالة.");
+    startPolling();
+    renderAll();
   </script>
 </body>
 </html>
