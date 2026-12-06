@@ -4,30 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AURA HAND GAME</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-main: #050507;
-      --bg-card: #0c0d11;
-      --bg-elevated: #13151b;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-active: rgba(212, 175, 55, 0.55);
-      --text-main: #f4f4f6;
-      --text-muted: #8b8f9c;
-      --accent: #d4af37;
-      --accent-soft: rgba(212, 175, 55, 0.14);
-      --danger: #ef4444;
+      --bg-0: #050507;
+      --bg-1: #0b0c10;
+      --bg-2: #12141b;
+      --bg-3: #191c26;
+      --line: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-line: rgba(212, 175, 55, 0.5);
+      --txt: #f5f5f7;
+      --muted: #8c909d;
+      --ok: #22c55e;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #11131a 0%, var(--bg-main) 65%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #121520 0%, var(--bg-0) 68%);
+      color: var(--txt);
       min-height: 100vh;
       padding: 12px;
       display: flex;
@@ -36,56 +35,127 @@
 
     .app {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .brand-bar {
+    .topbar {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      gap: 8px;
     }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      color: var(--text-main);
+    .brand {
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .brand-dot {
+    .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
     }
 
-    .mode-pill {
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold);
       font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+    }
+
+    .wallet-bar {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
       padding: 4px 10px;
       border-radius: 999px;
+      font-weight: 700;
     }
 
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
+    .pill.gold {
+      color: var(--gold);
+      border-color: var(--gold-line);
+      background: var(--gold-soft);
     }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-3);
+      color: var(--gold);
+      border: 1px solid var(--gold-line);
+    }
+
+    .card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px;
+    }
+
+    .hidden { display: none !important; }
 
     .row {
       display: flex;
@@ -97,92 +167,75 @@
     input, select, button {
       font-family: inherit;
       border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-main);
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--txt);
       padding: 9px 11px;
       font-size: 13px;
       outline: none;
-      transition: 0.15s ease;
     }
 
-    input:focus, select:focus {
-      border-color: var(--border-active);
-    }
+    button { cursor: pointer; font-weight: 700; }
+    button:active { transform: scale(0.98); }
+    button.gold { background: var(--gold); color: #09090b; border-color: var(--gold); }
+    button.soft-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-line); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    button {
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    button.gold {
-      background: var(--accent);
-      color: #09090b;
-      border-color: var(--accent);
-    }
-
-    button.outline-gold {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--border-active);
-    }
-
-    button:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .table-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .players-grid {
+    .seats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin: 10px 0;
     }
 
-    .p-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-size: 12.5px;
+    .seat-box {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 82px;
+    }
+
+    .seat-box.taken {
+      border-color: var(--gold-line);
+    }
+
+    .seat-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-    }
-
-    .p-card.active {
-      border-color: var(--border-active);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), var(--bg-elevated));
-    }
-
-    .p-meta {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .status-bar {
+    .seat-name {
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .table-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .turn-banner {
       text-align: center;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
       font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 7px 10px;
-      border-radius: 11px;
-      margin-bottom: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
     }
 
     .piles {
@@ -192,13 +245,10 @@
       margin: 12px 0;
     }
 
-    .playing-card {
-      width: 60px;
-      height: 86px;
+    .card-item {
+      width: 58px;
+      height: 84px;
       border-radius: 11px;
-      background: #f8fafc;
-      color: #09090b;
-      border: 1.5px solid #d4d4d8;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -207,157 +257,184 @@
       font-size: 14px;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
     }
 
-    .playing-card.red {
-      color: #b91c1c;
+    .card-item.theme-classic {
+      background: #f8fafc;
+      color: #09090b;
+      border: 1.5px solid #cbd5e1;
     }
+    .card-item.theme-classic.red { color: #b91c1c; }
 
-    .playing-card.back {
-      background: linear-gradient(145deg, #181a20, #090a0d);
-      color: var(--accent);
-      border: 1.5px solid var(--border-active);
+    .card-item.theme-obsidian {
+      background: #101218;
+      color: #f5f5f7;
+      border: 1.5px solid rgba(212,175,55,0.45);
+    }
+    .card-item.theme-obsidian.red { color: #f87171; }
+
+    .card-item.theme-crimson {
+      background: #1a0b0e;
+      color: #ffe4e6;
+      border: 1.5px solid #fb7185;
+    }
+    .card-item.theme-crimson.red { color: #fda4af; }
+
+    .card-item.back {
+      background: linear-gradient(145deg, #171a24, #07080b);
+      color: var(--gold);
+      border: 1.5px solid var(--gold-line);
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      letter-spacing: 0.5px;
+      font-size: 12px;
+      letter-spacing: 0.6px;
     }
 
-    .playing-card.selected {
+    .card-item.selected {
       transform: translateY(-9px);
-      border-color: var(--accent);
+      border-color: var(--gold) !important;
       box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
     }
 
-    .hand-area {
+    .hand-row {
       display: flex;
       gap: 7px;
       overflow-x: auto;
       padding: 12px 4px 6px;
-      min-height: 104px;
+      min-height: 102px;
     }
 
-    .chat-header {
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .shop-item {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 700;
+      gap: 8px;
     }
 
-    .quick-words {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 9px;
-    }
+    .shop-title { font-weight: 800; font-size: 13px; }
+    .shop-sub { font-size: 11.5px; color: var(--muted); }
 
-    .chip {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: #d4d4d8;
-    }
+    .quick-words { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .chip { font-size: 11.5px; padding: 5px 9px; border-radius: 999px; }
 
-    .chip:hover, .chip:active {
-      border-color: var(--border-active);
-      color: var(--accent);
-    }
-
-    .chat-log {
-      height: 125px;
+    .chat-box {
+      height: 115px;
       overflow-y: auto;
-      background: #07080a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 9px;
-      font-size: 13px;
+      gap: 5px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
     }
 
-    .msg-line {
-      line-height: 1.45;
-      word-break: break-word;
-    }
-
-    .msg-name {
-      color: var(--accent);
-      font-weight: 700;
-      margin-left: 6px;
-    }
-
-    .msg-sys {
-      color: var(--text-muted);
-      font-size: 12px;
-    }
+    .msg-sender { color: var(--gold); font-weight: 700; margin-left: 5px; }
+    .msg-sys { color: var(--muted); font-size: 11.5px; }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="brand-bar">
-      <div class="brand-title">
-        <span class="brand-dot"></span>
+    <div class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
         <span>AURA HAND GAME</span>
       </div>
-      <span class="mode-pill" id="modeLabel">LOCAL</span>
+      <div class="profile-chip" id="tgProfileChip">
+        <span class="avatar" id="tgAvatar">A</span>
+        <span id="tgUsername">@player</span>
+      </div>
     </div>
 
-    <div class="panel">
+    <div class="wallet-bar">
+      <span class="pill gold">الرصيد: $<span id="balanceVal">1000</span></span>
+      <span class="pill">الرتبة: <span id="rankVal">ROOKIE</span></span>
+      <span class="pill">الفوز: <span id="winsVal">0</span></span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="lobby">المقاعد</button>
+      <button class="tab-btn" data-tab="table">الطاولة</button>
+      <button class="tab-btn" data-tab="shop">المتجر</button>
+    </div>
+
+    <!-- واجهة اختيار اللاعبين والمقاعد والرهان -->
+    <div class="card" id="tab-lobby">
       <div class="row">
-        <input id="dbUrlInput" style="flex:1; min-width:170px;" placeholder="رابط Firebase RTDB (للمزامنة بين الأجهزة)" />
-        <input id="playerNameInput" style="width:105px;" placeholder="الاسم" value="لاعب" />
+        <input id="dbUrlInput" style="flex:1; min-width:160px;" placeholder="رابط Firebase RTDB (اختياري للمزامنة)" />
+        <input id="roomCodeInput" style="width:90px;" placeholder="الغرفة" value="AURA1" />
       </div>
+
       <div class="row" style="margin-top:8px;">
-        <input id="roomCodeInput" style="width:95px; text-transform:uppercase;" placeholder="الكود" value="AURA1" />
-        <select id="maxPlayersSelect">
+        <select id="seatCountSelect">
           <option value="2">2 لاعبين</option>
           <option value="3">3 لاعبين</option>
           <option value="4" selected>4 لاعبين</option>
         </select>
-        <button class="outline-gold" id="joinRoomBtn">دخول الغرفة</button>
-        <button class="gold" id="dealBtn">توزيع</button>
+        <select id="betSelect">
+          <option value="50">رهان $50</option>
+          <option value="100" selected>رهان $100</option>
+          <option value="250">رهان $250</option>
+          <option value="500">رهان $500</option>
+        </select>
+        <button class="soft-gold" id="syncLobbyBtn">مزامنة</button>
+      </div>
+
+      <div class="seats-grid" id="seatsGrid"></div>
+
+      <div class="row">
+        <button class="gold" id="startMatchBtn" style="flex:1;">بدء القيم وخصم الرهان</button>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="table-header">
-        <span>الغرفة: <strong id="roomLabel" style="color:var(--text-main)">AURA1</strong></span>
-        <span>المتبقية في المكدس: <strong id="deckCountLabel" style="color:var(--text-main)">0</strong></span>
+    <!-- واجهة الطاولة الفعلية -->
+    <div class="card hidden" id="tab-table">
+      <div class="table-meta">
+        <span>الغرفة: <strong id="tRoom">AURA1</strong></span>
+        <span>الرهان الكلي: <strong id="potVal" style="color:var(--gold)">$0</strong></span>
+        <span>المكدس: <strong id="deckVal">0</strong></span>
       </div>
 
-      <div class="players-grid" id="playersGrid"></div>
-      <div class="status-bar" id="statusBar">اضغطي "توزيع" لبدء الجولة</div>
+      <div class="turn-banner" id="turnBanner">ادخل مقعداً واضغط بدء القيم</div>
 
       <div class="piles">
-        <div class="playing-card back" id="drawPile" title="سحب من المكدس">AURA</div>
-        <div class="playing-card" id="discardPile" title="سحب المكشوف">-</div>
+        <div class="card-item back" id="drawPile">AURA</div>
+        <div class="card-item theme-classic" id="discardPile">-</div>
       </div>
 
       <div class="row" style="justify-content:center; margin-bottom:6px;">
         <button id="discardBtn">رمي</button>
         <button id="meldBtn">تنزيل</button>
-        <button id="passTurnBtn">تمرير الدور</button>
+        <button id="passBtn">تمرير</button>
+        <button class="soft-gold" id="backToLobbyBtn">المقاعد</button>
       </div>
 
-      <div class="hand-area" id="handArea"></div>
+      <div class="hand-row" id="handRow"></div>
     </div>
 
-    <div class="panel">
-      <div class="chat-header">
-        <span>CHAT</span>
-        <span id="chatCount"></span>
-      </div>
+    <!-- المتجر -->
+    <div class="card hidden" id="tab-shop">
+      <div class="shop-grid" id="shopList"></div>
+    </div>
+
+    <!-- الشات والكلمات الجاهزة -->
+    <div class="card">
       <div class="quick-words" id="quickWords"></div>
-      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-box" id="chatBox"></div>
       <form class="row" id="chatForm">
         <input id="chatInput" style="flex:1;" placeholder="اكتبي رسالة..." autocomplete="off" />
         <button class="gold" type="submit">إرسال</button>
@@ -366,6 +443,22 @@
   </div>
 
   <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const myHandle = tgUser
+      ? (tgUser.username ? `@${tgUser.username}` : tgUser.first_name)
+      : (localStorage.getItem("aura_guest_name") || ("@player_" + Math.floor(100 + Math.random() * 900)));
+    if (!tgUser) localStorage.setItem("aura_guest_name", myHandle);
+
+    const clientId = localStorage.getItem("aura_cid") || ("cid_" + Math.random().toString(36).slice(2, 8));
+    localStorage.setItem("aura_cid", clientId);
+
+    const QUICK_WORDS = ["هاي", "بخير", "والله يعين", "يلا نبدأ", "لعبك حلو", "دورك", "كفو", "Hi", "I'm good", "Your turn", "Nice play", "GG"];
     const SUITS = [
       { s: "♠", red: false },
       { s: "♥", red: true },
@@ -373,71 +466,110 @@
       { s: "♣", red: false }
     ];
     const RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-    const QUICK_WORDS = [
-      "هاي",
-      "بخير",
-      "والله يعين",
-      "يلا نبدأ",
-      "لعبك حلو",
-      "دورك",
-      "كفو",
-      "Hi",
-      "I'm good",
-      "Your turn",
-      "Nice play",
-      "GG"
+
+    const SHOP_ITEMS = [
+      { id: "deck_classic", type: "deck", value: "theme-classic", title: "بطاقات كلاسيك", sub: "تصميم أوراق كلاسيكي نظيف", price: 0 },
+      { id: "deck_obsidian", type: "deck", value: "theme-obsidian", title: "بطاقات أوبسيديان ذهبي", sub: "إطار أسود وذهبي هادئ", price: 250 },
+      { id: "deck_crimson", type: "deck", value: "theme-crimson", title: "بطاقات قرمزي داكن", sub: "طابع داكن بلمسة عنابية", price: 400 },
+      { id: "sticker_none", type: "sticker", value: "", title: "بدون ملصق", sub: "الاسم فقط بدون شارة", price: 0 },
+      { id: "sticker_crown", type: "sticker", value: "♛", title: "ملصق التاج", sub: "يظهر بجانب اسمك في الغرفة والشات", price: 200 },
+      { id: "sticker_ace", type: "sticker", value: "♠", title: "ملصق البستوني", sub: "شارة بطاقة بجانب اسمك", price: 300 },
+      { id: "sticker_star", type: "sticker", value: "✦", title: "ملصق النجمة", sub: "شارة مميزة بجانب اسمك", price: 450 }
     ];
 
-    const dbUrlInput = document.getElementById("dbUrlInput");
-    const playerNameInput = document.getElementById("playerNameInput");
-    const roomCodeInput = document.getElementById("roomCodeInput");
-    const maxPlayersSelect = document.getElementById("maxPlayersSelect");
-    const joinRoomBtn = document.getElementById("joinRoomBtn");
-    const dealBtn = document.getElementById("dealBtn");
-    const roomLabel = document.getElementById("roomLabel");
-    const deckCountLabel = document.getElementById("deckCountLabel");
-    const modeLabel = document.getElementById("modeLabel");
-    const playersGrid = document.getElementById("playersGrid");
-    const statusBar = document.getElementById("statusBar");
-    const drawPileEl = document.getElementById("drawPile");
-    const discardPileEl = document.getElementById("discardPile");
-    const discardBtn = document.getElementById("discardBtn");
-    const meldBtn = document.getElementById("meldBtn");
-    const passTurnBtn = document.getElementById("passTurnBtn");
-    const handArea = document.getElementById("handArea");
-    const quickWordsEl = document.getElementById("quickWords");
-    const chatLog = document.getElementById("chatLog");
-    const chatForm = document.getElementById("chatForm");
-    const chatInput = document.getElementById("chatInput");
+    let profile = JSON.parse(localStorage.getItem("aura_profile") || "null") || {
+      balance: 1000,
+      wins: 0,
+      owned: ["deck_classic", "sticker_none"],
+      equippedDeck: "theme-classic",
+      equippedSticker: ""
+    };
 
-    const clientId = localStorage.getItem("aura_hand_cid") || ("p_" + Math.random().toString(36).slice(2, 8));
-    localStorage.setItem("aura_hand_cid", clientId);
-    dbUrlInput.value = localStorage.getItem("aura_hand_db") || "";
-
-    let state = {
+    let roomState = {
       room: "AURA1",
-      maxPlayers: 4,
-      players: [{ id: clientId, name: "لاعب 1", hand: [], melds: 0 }],
+      seatCount: 4,
+      bet: 100,
+      pot: 0,
+      started: false,
       turnIdx: 0,
+      hasDrawn: false,
       deck: [],
       discard: [],
-      hasDrawn: false,
-      chat: [{ sender: "SYSTEM", text: "AURA HAND GAME جاهزة." }]
+      seats: [null, null, null, null],
+      chat: [{ sender: "SYSTEM", text: "اختاري مقعدكِ والرهان ثم ابدئي القيم." }]
     };
 
     let selectedCardId = null;
-    let pollTimer = null;
+    let pollId = null;
+
+    const dbUrlInput = document.getElementById("dbUrlInput");
+    const roomCodeInput = document.getElementById("roomCodeInput");
+    const seatCountSelect = document.getElementById("seatCountSelect");
+    const betSelect = document.getElementById("betSelect");
+    dbUrlInput.value = localStorage.getItem("aura_db_url") || "";
+
+    function getRankName(wins) {
+      if (wins > 500) return "LEGENDARY";
+      if (wins >= 100) return "MASTER";
+      if (wins >= 30) return "PRO";
+      return "ROOKIE";
+    }
+
+    function saveProfile() {
+      localStorage.setItem("aura_profile", JSON.stringify(profile));
+      renderHeaderAndShop();
+    }
+
+    function getDbBase() {
+      const u = dbUrlInput.value.trim().replace(/\/+$/, "");
+      localStorage.setItem("aura_db_url", u);
+      return u;
+    }
+
+    async function pushRoom() {
+      const base = getDbBase();
+      if (!base) {
+        renderAll();
+        return;
+      }
+      await fetch(`${base}/aura_rooms/${encodeURIComponent(roomState.room)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(roomState)
+      });
+      renderAll();
+    }
+
+    async function pullRoom() {
+      const base = getDbBase();
+      if (!base) return;
+      try {
+        const res = await fetch(`${base}/aura_rooms/${encodeURIComponent(roomState.room)}.json`);
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.seats)) {
+          roomState = remote;
+          renderAll();
+        }
+      } catch (_) {}
+    }
+
+    function startPolling() {
+      clearInterval(pollId);
+      if (getDbBase()) {
+        pullRoom();
+        pollId = setInterval(pullRoom, 1500);
+      }
+    }
 
     function createDeck() {
       const d = [];
-      for (const suit of SUITS) {
+      for (const s of SUITS) {
         for (let r = 0; r < RANKS.length; r++) {
           d.push({
-            id: `${RANKS[r]}${suit.s}_${Math.random().toString(36).slice(2, 6)}`,
+            id: `${RANKS[r]}${s.s}_${Math.random().toString(36).slice(2, 6)}`,
             rank: RANKS[r],
-            val: r + 1,
-            suit: suit.s,
-            red: suit.red
+            suit: s.s,
+            red: s.red
           });
         }
       }
@@ -448,229 +580,313 @@
       return d;
     }
 
-    function getDbBase() {
-      const raw = dbUrlInput.value.trim().replace(/\/+$/, "");
-      localStorage.setItem("aura_hand_db", raw);
-      return raw;
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.getElementById("tab-lobby").classList.toggle("hidden", tabName !== "lobby");
+      document.getElementById("tab-table").classList.toggle("hidden", tabName !== "table");
+      document.getElementById("tab-shop").classList.toggle("hidden", tabName !== "shop");
     }
 
-    async function syncPush() {
-      const base = getDbBase();
-      if (!base) {
-        modeLabel.textContent = "LOCAL";
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.getElementById("backToLobbyBtn").onclick = () => switchTab("lobby");
+
+    function takeSeat(idx) {
+      const existingIdx = roomState.seats.findIndex(s => s && s.cid === clientId);
+      if (existingIdx !== -1) roomState.seats[existingIdx] = null;
+
+      roomState.seats[idx] = {
+        cid: clientId,
+        handle: myHandle,
+        sticker: profile.equippedSticker,
+        rank: getRankName(profile.wins),
+        hand: []
+      };
+      roomState.chat.push({ sender: "SYSTEM", text: `${myHandle} جلس في المقعد ${idx + 1}.` });
+      pushRoom();
+    }
+
+    function startMatch() {
+      const count = Number(seatCountSelect.value);
+      const bet = Number(betSelect.value);
+      const seated = roomState.seats.slice(0, count).filter(Boolean);
+
+      if (seated.length < 2) {
+        roomState.chat.push({ sender: "SYSTEM", text: "يلزم جلوس لاعبين اثنين على الأقل لبدء القيم." });
         renderAll();
         return;
       }
-      modeLabel.textContent = "LIVE";
-      await fetch(`${base}/rooms/${encodeURIComponent(state.room)}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(state)
-      });
-      renderAll();
-    }
 
-    async function syncPull() {
-      const base = getDbBase();
-      if (!base) return;
-      modeLabel.textContent = "LIVE";
-      try {
-        const res = await fetch(`${base}/rooms/${encodeURIComponent(state.room)}.json`);
-        const remote = await res.json();
-        if (remote && remote.players) {
-          state = remote;
-          renderAll();
-        }
-      } catch (_) {}
-    }
-
-    function startPolling() {
-      clearInterval(pollTimer);
-      if (getDbBase()) {
-        syncPull();
-        pollTimer = setInterval(syncPull, 1500);
+      if (profile.balance < bet) {
+        roomState.chat.push({ sender: "SYSTEM", text: "رصيدكِ غير كافٍ لمبلغ الرهان المختار." });
+        renderAll();
+        return;
       }
-    }
 
-    function dealCards() {
-      const maxP = Number(maxPlayersSelect.value);
-      state.maxPlayers = maxP;
+      profile.balance -= bet;
+      saveProfile();
+
       const deck = createDeck();
-      const activePlayers = state.players.slice(0, maxP);
-      if (!activePlayers.some(p => p.id === clientId)) {
-        activePlayers.push({ id: clientId, name: playerNameInput.value.trim() || "لاعب", hand: [], melds: 0 });
-      }
-      while (activePlayers.length < 2) {
-        activePlayers.push({ id: "seat_" + activePlayers.length, name: `لاعب ${activePlayers.length + 1}`, hand: [], melds: 0 });
-      }
-      activePlayers.forEach(p => {
-        if (p.id === clientId && playerNameInput.value.trim()) {
-          p.name = playerNameInput.value.trim();
-        }
-        p.hand = deck.splice(0, 7);
-        p.melds = 0;
+      roomState.seatCount = count;
+      roomState.bet = bet;
+      roomState.pot = bet * seated.length;
+      roomState.started = true;
+      roomState.turnIdx = 0;
+      roomState.hasDrawn = false;
+      roomState.discard = deck.splice(0, 1);
+      roomState.deck = deck;
+
+      roomState.seats = roomState.seats.map(s => {
+        if (!s) return null;
+        return { ...s, rank: getRankName(profile.wins), hand: deck.splice(0, 7) };
       });
-      state.players = activePlayers;
-      state.turnIdx = 0;
-      state.discard = deck.splice(0, 1);
-      state.deck = deck;
-      state.hasDrawn = false;
-      state.chat.push({ sender: "SYSTEM", text: `تم توزيع الأوراق (${activePlayers.length} لاعبين).` });
-      selectedCardId = null;
-      syncPush();
+
+      roomState.chat.push({ sender: "SYSTEM", text: `بدأ القيم! الرهان الكلي $${roomState.pot}.` });
+      switchTab("table");
+      pushRoom();
+    }
+
+    function finishWinner(winnerSeat) {
+      roomState.started = false;
+      const prize = roomState.pot;
+      roomState.pot = 0;
+      if (winnerSeat && winnerSeat.cid === clientId) {
+        profile.balance += prize;
+        profile.wins += 1;
+        saveProfile();
+      }
+      roomState.chat.push({
+        sender: "SYSTEM",
+        text: `فاز ${winnerSeat.handle} وحصل على $${prize}!`
+      });
+      pushRoom();
+    }
+
+    function renderHeaderAndShop() {
+      document.getElementById("tgUsername").textContent = `${myHandle} ${profile.equippedSticker || ""}`.trim();
+      const av = document.getElementById("tgAvatar");
+      if (tgUser && tgUser.photo_url) {
+        av.innerHTML = `<img src="${tgUser.photo_url}" class="avatar" alt="" />`;
+      } else {
+        av.textContent = myHandle.replace("@", "").slice(0, 1).toUpperCase() || "A";
+      }
+
+      document.getElementById("balanceVal").textContent = profile.balance;
+      document.getElementById("rankVal").textContent = getRankName(profile.wins);
+      document.getElementById("winsVal").textContent = profile.wins;
+
+      const shopList = document.getElementById("shopList");
+      shopList.innerHTML = "";
+      SHOP_ITEMS.forEach(item => {
+        const owned = profile.owned.includes(item.id);
+        const equipped =
+          (item.type === "deck" && profile.equippedDeck === item.value) ||
+          (item.type === "sticker" && profile.equippedSticker === item.value);
+
+        const row = document.createElement("div");
+        row.className = "shop-item";
+        row.innerHTML = `
+          <div>
+            <div class="shop-title">${item.title} ${item.value && item.type === "sticker" ? item.value : ""}</div>
+            <div class="shop-sub">${item.sub}</div>
+          </div>
+        `;
+
+        const btn = document.createElement("button");
+        if (equipped) {
+          btn.textContent = "مفعّل";
+          btn.disabled = true;
+        } else if (owned) {
+          btn.textContent = "تفعيل";
+          btn.className = "soft-gold";
+          btn.onclick = () => {
+            if (item.type === "deck") profile.equippedDeck = item.value;
+            if (item.type === "sticker") {
+              profile.equippedSticker = item.value;
+              roomState.seats.forEach(s => {
+                if (s && s.cid === clientId) s.sticker = item.value;
+              });
+              pushRoom();
+            }
+            saveProfile();
+          };
+        } else {
+          btn.textContent = `شراء $${item.price}`;
+          btn.className = "gold";
+          btn.disabled = profile.balance < item.price;
+          btn.onclick = () => {
+            if (profile.balance < item.price) return;
+            profile.balance -= item.price;
+            profile.owned.push(item.id);
+            if (item.type === "deck") profile.equippedDeck = item.value;
+            if (item.type === "sticker") profile.equippedSticker = item.value;
+            saveProfile();
+          };
+        }
+
+        row.appendChild(btn);
+        shopList.appendChild(row);
+      });
     }
 
     function renderAll() {
-      roomLabel.textContent = state.room;
-      deckCountLabel.textContent = state.deck.length;
+      renderHeaderAndShop();
+      document.getElementById("tRoom").textContent = roomState.room;
+      document.getElementById("potVal").textContent = `$${roomState.pot}`;
+      document.getElementById("deckVal").textContent = roomState.deck.length;
 
-      playersGrid.innerHTML = "";
-      state.players.forEach((p, idx) => {
-        const div = document.createElement("div");
-        div.className = "p-card" + (idx === state.turnIdx ? " active" : "");
-        div.innerHTML = `<strong>${p.name}</strong><span class="p-meta">${p.hand.length} ورق | ${p.melds} نزول</span>`;
-        playersGrid.appendChild(div);
-      });
+      const count = Number(seatCountSelect.value);
+      const seatsGrid = document.getElementById("seatsGrid");
+      seatsGrid.innerHTML = "";
 
-      const currentPlayer = state.players[state.turnIdx] || state.players[0];
-      const myPlayer = state.players.find(p => p.id === clientId) || currentPlayer;
-      const isMyTurn = !getDbBase() || (currentPlayer && currentPlayer.id === clientId);
-
-      statusBar.textContent = currentPlayer
-        ? `الدور: ${currentPlayer.name} — ${state.hasDrawn ? "ارمِ ورقة أو نزّل" : "اسحب ورقة"}`
-        : "بانتظار اللاعبين";
-
-      const topDiscard = state.discard[state.discard.length - 1];
-      if (topDiscard) {
-        discardPileEl.className = "playing-card" + (topDiscard.red ? " red" : "");
-        discardPileEl.innerHTML = `<span>${topDiscard.rank}${topDiscard.suit}</span><span style="align-self:flex-end">${topDiscard.rank}</span>`;
-      } else {
-        discardPileEl.className = "playing-card";
-        discardPileEl.textContent = "-";
+      for (let i = 0; i < count; i++) {
+        const s = roomState.seats[i];
+        const box = document.createElement("div");
+        box.className = "seat-box" + (s ? " taken" : "");
+        box.innerHTML = `
+          <div class="seat-top"><span>مقعد ${i + 1}</span><span>${s ? s.rank : "متاح"}</span></div>
+          <div class="seat-name">${s ? `${s.handle} ${s.sticker || ""}` : "مقعد فارغ"}</div>
+        `;
+        const b = document.createElement("button");
+        b.textContent = s && s.cid === clientId ? "أنتِ هنا" : (s ? "محجوز" : "اجلسي هنا");
+        b.disabled = Boolean(s);
+        b.onclick = () => takeSeat(i);
+        box.appendChild(b);
+        seatsGrid.appendChild(box);
       }
 
-      handArea.innerHTML = "";
-      (myPlayer ? myPlayer.hand : []).forEach(card => {
-        const el = document.createElement("div");
-        el.className = "playing-card" + (card.red ? " red" : "") + (card.id === selectedCardId ? " selected" : "");
-        el.innerHTML = `<span>${card.rank}${card.suit}</span><span style="align-self:flex-end">${card.rank}</span>`;
-        el.onclick = () => {
+      const activeSeats = roomState.seats.slice(0, roomState.seatCount).filter(Boolean);
+      const currentSeat = activeSeats.length ? activeSeats[roomState.turnIdx % activeSeats.length] : null;
+      const mySeat = roomState.seats.find(s => s && s.cid === clientId);
+      const isMyTurn = !getDbBase() ? Boolean(currentSeat) : Boolean(currentSeat && currentSeat.cid === clientId);
+
+      document.getElementById("turnBanner").textContent = roomState.started && currentSeat
+        ? `الدور: ${currentSeat.handle} ${currentSeat.sticker || ""} — ${roomState.hasDrawn ? "ارمِ أو نزّل" : "اسحب ورقة"}`
+        : "في انتظار بدء القيم من واجهة المقاعد";
+
+      const discardEl = document.getElementById("discardPile");
+      const top = roomState.discard[roomState.discard.length - 1];
+      discardEl.className = `card-item ${profile.equippedDeck}` + (top && top.red ? " red" : "");
+      discardEl.innerHTML = top ? `<span>${top.rank}${top.suit}</span><span style="align-self:flex-end">${top.rank}</span>` : "-";
+
+      const handRow = document.getElementById("handRow");
+      handRow.innerHTML = "";
+      (mySeat ? mySeat.hand : []).forEach(card => {
+        const cEl = document.createElement("div");
+        cEl.className = `card-item ${profile.equippedDeck}` + (card.red ? " red" : "") + (card.id === selectedCardId ? " selected" : "");
+        cEl.innerHTML = `<span>${card.rank}${card.suit}</span><span style="align-self:flex-end">${card.rank}</span>`;
+        cEl.onclick = () => {
           selectedCardId = selectedCardId === card.id ? null : card.id;
           renderAll();
         };
-        handArea.appendChild(el);
+        handRow.appendChild(cEl);
       });
 
-      drawPileEl.style.pointerEvents = isMyTurn && !state.hasDrawn ? "auto" : "none";
-      discardPileEl.style.pointerEvents = isMyTurn && !state.hasDrawn && state.discard.length ? "auto" : "none";
-      discardBtn.disabled = !isMyTurn || !selectedCardId;
-      meldBtn.disabled = !isMyTurn || !selectedCardId;
-      passTurnBtn.disabled = !isMyTurn;
+      const canAct = roomState.started && isMyTurn;
+      document.getElementById("drawPile").style.pointerEvents = canAct && !roomState.hasDrawn ? "auto" : "none";
+      discardEl.style.pointerEvents = canAct && !roomState.hasDrawn && roomState.discard.length ? "auto" : "none";
+      document.getElementById("discardBtn").disabled = !canAct || !selectedCardId;
+      document.getElementById("meldBtn").disabled = !canAct || !selectedCardId;
+      document.getElementById("passBtn").disabled = !canAct;
 
-      chatLog.innerHTML = "";
-      state.chat.slice(-45).forEach(m => {
-        const line = document.createElement("div");
-        line.className = "msg-line";
-        if (m.sender === "SYSTEM") {
-          line.innerHTML = `<span class="msg-sys">${m.text}</span>`;
-        } else {
-          line.innerHTML = `<span class="msg-name">${m.sender}:</span><span>${m.text}</span>`;
-        }
-        chatLog.appendChild(line);
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML = "";
+      roomState.chat.slice(-40).forEach(m => {
+        const d = document.createElement("div");
+        d.innerHTML = m.sender === "SYSTEM"
+          ? `<span class="msg-sys">${m.text}</span>`
+          : `<span class="msg-sender">${m.sender}:</span><span>${m.text}</span>`;
+        chatBox.appendChild(d);
       });
-      chatLog.scrollTop = chatLog.scrollHeight;
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function drawFrom(source) {
-      if (!state.deck.length && source === "deck") return;
-      const p = state.players[state.turnIdx];
-      if (!p) return;
-      const card = source === "discard" && state.discard.length ? state.discard.pop() : state.deck.pop();
-      if (card) {
-        p.hand.push(card);
-        state.hasDrawn = true;
-        syncPush();
-      }
+    function drawCard(fromDiscard) {
+      const activeSeats = roomState.seats.slice(0, roomState.seatCount).filter(Boolean);
+      const seat = activeSeats[roomState.turnIdx % activeSeats.length];
+      if (!seat) return;
+      const card = fromDiscard && roomState.discard.length ? roomState.discard.pop() : roomState.deck.pop();
+      if (!card) return;
+      seat.hand.push(card);
+      roomState.hasDrawn = true;
+      pushRoom();
     }
 
-    drawPileEl.onclick = () => drawFrom("deck");
-    discardPileEl.onclick = () => drawFrom("discard");
+    document.getElementById("drawPile").onclick = () => drawCard(false);
+    document.getElementById("discardPile").onclick = () => drawCard(true);
 
-    discardBtn.onclick = () => {
-      const p = state.players[state.turnIdx];
-      if (!p || !selectedCardId) return;
-      const idx = p.hand.findIndex(c => c.id === selectedCardId);
+    document.getElementById("discardBtn").onclick = () => {
+      const activeSeats = roomState.seats.slice(0, roomState.seatCount).filter(Boolean);
+      const seat = activeSeats[roomState.turnIdx % activeSeats.length];
+      if (!seat || !selectedCardId) return;
+      const idx = seat.hand.findIndex(c => c.id === selectedCardId);
       if (idx === -1) return;
-      const [thrown] = p.hand.splice(idx, 1);
-      state.discard.push(thrown);
+      const [thrown] = seat.hand.splice(idx, 1);
+      roomState.discard.push(thrown);
       selectedCardId = null;
-      if (p.hand.length === 0) {
-        state.chat.push({ sender: "SYSTEM", text: `انتهت الجولة — الفائز: ${p.name}` });
+      if (seat.hand.length === 0) {
+        finishWinner(seat);
+        return;
       }
-      state.turnIdx = (state.turnIdx + 1) % state.players.length;
-      state.hasDrawn = false;
-      syncPush();
+      roomState.turnIdx = (roomState.turnIdx + 1) % activeSeats.length;
+      roomState.hasDrawn = false;
+      pushRoom();
     };
 
-    meldBtn.onclick = () => {
-      const p = state.players[state.turnIdx];
-      if (!p || !selectedCardId) return;
-      const idx = p.hand.findIndex(c => c.id === selectedCardId);
+    document.getElementById("meldBtn").onclick = () => {
+      const activeSeats = roomState.seats.slice(0, roomState.seatCount).filter(Boolean);
+      const seat = activeSeats[roomState.turnIdx % activeSeats.length];
+      if (!seat || !selectedCardId) return;
+      const idx = seat.hand.findIndex(c => c.id === selectedCardId);
       if (idx === -1) return;
-      p.hand.splice(idx, 1);
-      p.melds += 1;
+      seat.hand.splice(idx, 1);
       selectedCardId = null;
-      if (p.hand.length === 0) {
-        state.chat.push({ sender: "SYSTEM", text: `انتهت الجولة — الفائز: ${p.name}` });
+      if (seat.hand.length === 0) {
+        finishWinner(seat);
+        return;
       }
-      syncPush();
+      pushRoom();
     };
 
-    passTurnBtn.onclick = () => {
-      state.turnIdx = (state.turnIdx + 1) % state.players.length;
-      state.hasDrawn = false;
+    document.getElementById("passBtn").onclick = () => {
+      const activeSeats = roomState.seats.slice(0, roomState.seatCount).filter(Boolean);
+      if (!activeSeats.length) return;
+      roomState.turnIdx = (roomState.turnIdx + 1) % activeSeats.length;
+      roomState.hasDrawn = false;
       selectedCardId = null;
-      syncPush();
+      pushRoom();
     };
 
-    joinRoomBtn.onclick = () => {
-      state.room = (roomCodeInput.value.trim() || "AURA1").toUpperCase();
-      state.maxPlayers = Number(maxPlayersSelect.value);
-      const name = playerNameInput.value.trim() || "لاعب";
-      const existing = state.players.find(p => p.id === clientId);
-      if (existing) {
-        existing.name = name;
-      } else if (state.players.length < state.maxPlayers) {
-        state.players.push({ id: clientId, name, hand: [], melds: 0 });
-      }
+    document.getElementById("startMatchBtn").onclick = startMatch;
+    document.getElementById("syncLobbyBtn").onclick = () => {
+      roomState.room = (roomCodeInput.value.trim() || "AURA1").toUpperCase();
       startPolling();
-      syncPush();
+      pushRoom();
     };
 
-    dealBtn.onclick = dealCards;
-
-    function sendChat(text) {
+    function sendMsg(text) {
       const clean = text.trim();
       if (!clean) return;
-      const sender = playerNameInput.value.trim() || "لاعب";
-      state.chat.push({ sender, text: clean });
-      syncPush();
+      const tag = profile.equippedSticker ? `${myHandle} ${profile.equippedSticker}` : myHandle;
+      roomState.chat.push({ sender: tag, text: clean });
+      pushRoom();
     }
 
+    const qwEl = document.getElementById("quickWords");
     QUICK_WORDS.forEach(w => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
       b.textContent = w;
-      b.onclick = () => sendChat(w);
-      quickWordsEl.appendChild(b);
+      b.onclick = () => sendMsg(w);
+      qwEl.appendChild(b);
     });
 
-    chatForm.onsubmit = (e) => {
+    document.getElementById("chatForm").onsubmit = (e) => {
       e.preventDefault();
-      if (!chatInput.value.trim()) return;
-      sendChat(chatInput.value);
-      chatInput.value = "";
+      const inp = document.getElementById("chatInput");
+      if (!inp.value.trim()) return;
+      sendMsg(inp.value);
+      inp.value = "";
     };
 
     startPolling();
