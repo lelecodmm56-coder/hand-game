@@ -17,7 +17,6 @@
       --gold-line: rgba(212, 175, 55, 0.5);
       --txt: #f5f5f7;
       --muted: #8c909d;
-      --ok: #22c55e;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -375,11 +374,7 @@
     <!-- واجهة اختيار اللاعبين والمقاعد والرهان -->
     <div class="card" id="tab-lobby">
       <div class="row">
-        <input id="dbUrlInput" style="flex:1; min-width:160px;" placeholder="رابط Firebase RTDB (اختياري للمزامنة)" />
-        <input id="roomCodeInput" style="width:90px;" placeholder="الغرفة" value="AURA1" />
-      </div>
-
-      <div class="row" style="margin-top:8px;">
+        <input id="roomCodeInput" style="flex:1;" placeholder="كود الغرفة" value="AURA1" />
         <select id="seatCountSelect">
           <option value="2">2 لاعبين</option>
           <option value="3">3 لاعبين</option>
@@ -391,7 +386,7 @@
           <option value="250">رهان $250</option>
           <option value="500">رهان $500</option>
         </select>
-        <button class="soft-gold" id="syncLobbyBtn">مزامنة</button>
+        <button class="soft-gold" id="syncLobbyBtn">تحديث الغرفة</button>
       </div>
 
       <div class="seats-grid" id="seatsGrid"></div>
@@ -443,6 +438,8 @@
   </div>
 
   <script>
+    const DB_BASE_URL = "https://aura-handgame-default-rtdb.firebaseio.com";
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
@@ -500,13 +497,10 @@
     };
 
     let selectedCardId = null;
-    let pollId = null;
 
-    const dbUrlInput = document.getElementById("dbUrlInput");
     const roomCodeInput = document.getElementById("roomCodeInput");
     const seatCountSelect = document.getElementById("seatCountSelect");
     const betSelect = document.getElementById("betSelect");
-    dbUrlInput.value = localStorage.getItem("aura_db_url") || "";
 
     function getRankName(wins) {
       if (wins > 500) return "LEGENDARY";
@@ -520,45 +514,35 @@
       renderHeaderAndShop();
     }
 
-    function getDbBase() {
-      const u = dbUrlInput.value.trim().replace(/\/+$/, "");
-      localStorage.setItem("aura_db_url", u);
-      return u;
-    }
-
     async function pushRoom() {
-      const base = getDbBase();
-      if (!base) {
-        renderAll();
-        return;
-      }
-      await fetch(`${base}/aura_rooms/${encodeURIComponent(roomState.room)}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(roomState)
-      });
       renderAll();
-    }
-
-    async function pullRoom() {
-      const base = getDbBase();
-      if (!base) return;
       try {
-        const res = await fetch(`${base}/aura_rooms/${encodeURIComponent(roomState.room)}.json`);
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.seats)) {
-          roomState = remote;
-          renderAll();
-        }
+        await fetch(`${DB_BASE_URL}/aura_rooms/${encodeURIComponent(roomState.room)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(roomState)
+        });
       } catch (_) {}
     }
 
-    function startPolling() {
-      clearInterval(pollId);
-      if (getDbBase()) {
-        pullRoom();
-        pollId = setInterval(pullRoom, 1500);
-      }
+    async function pullRoom() {
+      try {
+        const res = await fetch(`${DB_BASE_URL}/aura_rooms/${encodeURIComponent(roomState.room)}.json`);
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.seats)) {
+          const prevStarted = roomState.started;
+          roomState = {
+            ...roomState,
+            ...remote,
+            seats: Array.isArray(remote.seats) ? remote.seats : [null, null, null, null],
+            chat: Array.isArray(remote.chat) ? remote.chat : []
+          };
+          if (!prevStarted && roomState.started) {
+            switchTab("table");
+          }
+          renderAll();
+        }
+      } catch (_) {}
     }
 
     function createDeck() {
@@ -757,7 +741,7 @@
       const activeSeats = roomState.seats.slice(0, roomState.seatCount).filter(Boolean);
       const currentSeat = activeSeats.length ? activeSeats[roomState.turnIdx % activeSeats.length] : null;
       const mySeat = roomState.seats.find(s => s && s.cid === clientId);
-      const isMyTurn = !getDbBase() ? Boolean(currentSeat) : Boolean(currentSeat && currentSeat.cid === clientId);
+      const isMyTurn = Boolean(currentSeat && currentSeat.cid === clientId);
 
       document.getElementById("turnBanner").textContent = roomState.started && currentSeat
         ? `الدور: ${currentSeat.handle} ${currentSeat.sticker || ""} — ${roomState.hasDrawn ? "ارمِ أو نزّل" : "اسحب ورقة"}`
@@ -859,7 +843,7 @@
     document.getElementById("startMatchBtn").onclick = startMatch;
     document.getElementById("syncLobbyBtn").onclick = () => {
       roomState.room = (roomCodeInput.value.trim() || "AURA1").toUpperCase();
-      startPolling();
+      pullRoom();
       pushRoom();
     };
 
@@ -889,7 +873,8 @@
       inp.value = "";
     };
 
-    startPolling();
+    pullRoom();
+    setInterval(pullRoom, 1500);
     renderAll();
   </script>
 </body>
